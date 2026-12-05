@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="f2github：跨平台、可配置、按计划自动维护 GitHub 相关域名 hosts 记录的小型桌面工具。不使用代理、不安装证书、不上传数据。" />
+    <meta property="og:title" content="f2github — Fast to GitHub" />
+    <meta property="og:description" content="让 GitHub 网页、git clone 与 Releases 下载恢复正常速度。只改解析，不碰流量。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://guwan.github.io/f2github-page/" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <title>f2github — Fast to GitHub</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="f2github 首页">
+          <span class="brand-mark">f2</span>
+          <span>f2github</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="主导航">
+          <a href="#features">特性</a>
+          <a href="#how">工作原理</a>
+          <a href="#safety">安全边界</a>
+          <a href="#faq">常见问题</a>
+          <a class="nav-cta" href="#download">下载</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Fast to GitHub · v1.0</p>
+            <h1>让 GitHub 重新快起来，<br /><span>只改解析，不碰流量。</span></h1>
+            <p class="lead">
+              网页图裂、<code>git clone</code> 卡住、Releases 下不动？f2github 在本机实测 GitHub 相关域名的可用 IP，
+              维护一段受控 hosts 记录，并按计划自动刷新。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#download">下载桌面应用</a>
+              <a class="btn btn-secondary" href="https://github.com/guwan/f2github" target="_blank" rel="noreferrer">查看源码</a>
+            </div>
+            <p class="hero-note">Windows · macOS · Linux ｜ MIT 开源 ｜ 零遥测</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="window">
+              <div class="window-bar"><span></span><span></span><span></span><em>f2github</em></div>
+              <div class="window-body">
+                <div class="window-side">
+                  <b class="active">● 状态</b><b>▤ 设置</b><b>≡ 日志</b><b>? 关于</b>
+                </div>
+                <div class="window-main">
+                  <div class="metric-row"><div><small>上次更新</small><strong>刚刚</strong></div><div><small>写入域名</small><strong>9</strong></div><div><small>耗时</small><strong>3.2 s</strong></div></div>
+                  <div class="fake-progress"><span></span></div>
+                  <div class="fake-table">
+                    <div><span>github.com</span><code>20.205.243.166</code><em>112 ms</em></div>
+                    <div><span>api.github.com</span><code>20.205.243.168</code><em>98 ms</em></div>
+                    <div><span>raw.githubusercontent.com</span><code>185.199.108.133</code><em>134 ms</em></div>
+                    <div><span>codeload.github.com</span><code>140.82.114.10</code><em>176 ms</em></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <h2 class="section-title">小而专注，边界清晰</h2>
+          <p class="section-sub">f2github 只解决解析层问题：把 GitHub 生态域名指向本机实测最快、可用的 IP。</p>
+          <div class="feature-grid">
+            <article class="feature"><div class="feature-icon">◎</div><h3>双通道取 IP</h3><p>兼容 GitHub520 镜像文本，配合 DoH 并行查询与内置核心域名兜底池；单源失败不影响其他来源。</p></article>
+            <article class="feature"><div class="feature-icon">⌁</div><h3>三段可用性探测</h3><p>TCP 握手 → TLS 证书/SNI → HTTP 首字节全部通过才计入延迟，两次取最小值；失败缓存 5 分钟。</p></article>
+            <article class="feature"><div class="feature-icon">▧</div><h3>受控 hosts 块</h3><p>幂等替换，始终只有一个标记块；写入前自动备份，支持一键还原，默认不碰第三方工具的记录。</p></article>
+            <article class="feature"><div class="feature-icon">◷</div><h3>定时自动刷新</h3><p>Windows 任务计划与 Linux systemd timer 由特权 Helper 安装，无需打开 UI，也不弹窗。</p></article>
+            <article class="feature"><div class="feature-icon">⛨</div><h3>三层权限隔离</h3><p>WebView 无特权且不具备 shell 能力；只有独立 Helper 能写 hosts，参数白名单、目标路径硬编码。</p></article>
+            <article class="feature"><div class="feature-icon">◌</div><h3>零遥测</h3><p>不上传域名、IP、指纹或使用情况。日志与诊断包只保存在本机，随时可以自己导出查看。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="how">
+        <div class="container">
+          <h2 class="section-title">一次更新，做了什么</h2>
+          <p class="section-sub">手动更新与定时更新共用同一套核心逻辑，行为一致。</p>
+          <ol class="steps">
+            <li><span>01</span><div><h3>获取候选</h3><p>读取镜像源、并行 DoH 查询、补上内置池与系统 DNS 结果；每个域名最多保留 8 个候选。</p></div></li>
+            <li><span>02</span><div><h3>实测延迟</h3><p>在用户网络里完成三段探测，2 次尝试取最小值；全量扫描最小间隔 60 秒，单轮预算 45 秒。</p></div></li>
+            <li><span>03</span><div><h3>生成块</h3><p>每个域名选择延迟最低的可用 IP，生成带版本与时间标记的 hosts 块，并在写盘前自检。</p></div></li>
+            <li><span>04</span><div><h3>安全写入</h3><p>特权 Helper 备份 → 写临时文件 → fsync → rename → 刷新 DNS；候选全部失败时保留现有记录。</p></div></li>
+          </ol>
+          <div class="code-card">
+            <div class="code-head"><span>hosts 中的受控块</span><button type="button" class="copy-btn" data-copy="# >>> f2github start · v1 >>>&#10;140.82.114.25  github.com&#10;20.205.243.168 api.github.com&#10;# <<< f2github end <<<">复制</button></div>
+            <pre># &gt;&gt;&gt; f2github start · v1 · 2026-12-05T14:03:11+08:00 &gt;&gt;&gt;
+140.82.114.25    github.com
+20.205.243.168   api.github.com
+185.199.108.133  raw.githubusercontent.com
+# &lt;&lt;&lt; f2github end &lt;&lt;&lt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="safety">
+        <div class="container safety-grid">
+          <div>
+            <h2 class="section-title">明确不做什么</h2>
+            <p class="section-sub">这些是硬性约束，不是“暂未实现”。</p>
+            <ul class="no-list">
+              <li>不做 TLS 中间人，不生成、安装或分发 CA 证书</li>
+              <li>不加载内核驱动，不使用抓包 / 改包库</li>
+              <li>不改系统代理，不写 ProxyOverride，不注入 PAC</li>
+              <li>不监听端口，不代理或转发任何用户流量</li>
+              <li>默认不删除其他工具写入的 hosts 段</li>
+              <li>不提供“加速任意域名”的通用能力</li>
+            </ul>
+          </div>
+          <div class="compare-card">
+            <h3>与相邻方案的关系</h3>
+            <table>
+              <thead><tr><th>方案</th><th>能力</th><th>f2github</th></tr></thead>
+              <tbody>
+                <tr><td>GitHub520</td><td>提供现成 hosts 列表</td><td>作为数据源之一</td></tr>
+                <tr><td>FastGithub</td><td>本地代理 + CA + 驱动</td><td>不做</td></tr>
+                <tr><td>加速器 / VPN</td><td>全局接管流量</td><td>不做</td></tr>
+              </tbody>
+            </table>
+            <p class="compare-note">f2github 是解析层工具，和系统代理方案可以并存，互不接管。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="download" id="download">
+        <div class="container download-inner">
+          <div>
+            <h2>现在就让 GitHub 恢复正常速度</h2>
+            <p>下载对应平台安装包；macOS 未签名构建首次打开时按文档移除隔离属性即可。</p>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn-light" href="https://github.com/guwan/f2github/releases/latest">前往 Releases 下载</a>
+            <a class="btn btn-ghost-light" href="https://github.com/guwan/f2github#readme">阅读使用说明</a>
+          </div>
+          <p id="latest-release" class="latest-release">正在查询最新版本…</p>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container faq-wrap">
+          <h2 class="section-title">常见问题</h2>
+          <div class="faq-list">
+            <details open><summary>需要一直开着应用吗？</summary><p>不需要。开启定时更新后，Windows 任务计划或 systemd timer 会直接运行 Helper，不启动界面、不弹授权框。macOS v1.0 使用授权框手动刷新，v1.1 起支持 LaunchDaemon。</p></details>
+            <details><summary>会影响我手动添加的 hosts 记录吗？</summary><p>不会。f2github 只替换自己标记的一段块；“清理第三方 hosts 段”默认关闭，开启前有二次确认。</p></details>
+            <details><summary>探测失败会把现有记录清空吗？</summary><p>不会。候选全部不可用时保留现有块并提示 E1002；网络完全不可达时提示 E1001，同样不清空。</p></details>
+            <details><summary>它会修改系统代理或使用我的流量吗？</summary><p>不会。没有任何端口监听或流量转发；网络请求只用于拉取镜像、DoH 查询和探测，且不读取系统代理设置。</p></details>
+            <details><summary>可以自己改域名清单吗？</summary><p>可以，在设置页追加或排除域名。清单以 GitHub 生态为界，追加域名同样必须通过三段探测才会被写入。</p></details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong>f2github</strong><span>Fast to GitHub · MIT 开源</span></div>
+        <div class="footer-links">
+          <a href="https://github.com/guwan/f2github" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/guwan/f2github/releases" target="_blank" rel="noreferrer">Releases</a>
+          <a href="https://github.com/guwan/f2github/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./assets/app.js" defer></script>
+  </body>
+</html>
