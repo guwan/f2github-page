@@ -37,7 +37,7 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Fast to GitHub · v1.0</p>
+            <p class="eyebrow">Fast to GitHub · v1.0.2</p>
             <h1>让 GitHub 重新快起来，<br /><span>只改解析，不碰流量。</span></h1>
             <p class="lead">
               网页图裂、<code>git clone</code> 卡住、Releases 下不动？f2github 在本机实测 GitHub 相关域名的可用 IP，
@@ -77,10 +77,10 @@
           <h2 class="section-title">小而专注，边界清晰</h2>
           <p class="section-sub">f2github 只解决解析层问题：把 GitHub 生态域名指向本机实测最快、可用的 IP。</p>
           <div class="feature-grid">
-            <article class="feature"><div class="feature-icon">◎</div><h3>双通道取 IP</h3><p>兼容 GitHub520 镜像文本，配合 DoH 并行查询与内置核心域名兜底池；单源失败不影响其他来源。</p></article>
-            <article class="feature"><div class="feature-icon">⌁</div><h3>三段可用性探测</h3><p>TCP 握手 → TLS 证书/SNI → HTTP 首字节全部通过才计入延迟，两次取最小值；失败缓存 5 分钟。</p></article>
-            <article class="feature"><div class="feature-icon">▧</div><h3>受控 hosts 块</h3><p>幂等替换，始终只有一个标记块；写入前自动备份，支持一键还原，默认不碰第三方工具的记录。</p></article>
-            <article class="feature"><div class="feature-icon">◷</div><h3>定时自动刷新</h3><p>Windows 任务计划与 Linux systemd timer 由特权 Helper 安装，无需打开 UI，也不弹窗。</p></article>
+            <article class="feature"><div class="feature-icon">◎</div><h3>DoH 实时解析</h3><p>默认 DoH 多源解析取 IP，可切换 GitHub520 兼容镜像；配合系统 DNS 与 9 个核心域名内置兜底池，单源失败不影响其他来源。</p></article>
+            <article class="feature"><div class="feature-icon">⌁</div><h3>三段可用性探测</h3><p>TCP 443 → TLS 证书/SNI → HTTPS 首字节全部通过才计入延迟，两次取最小值；失败缓存 5 分钟，并在状态页显示具体原因。</p></article>
+            <article class="feature"><div class="feature-icon">▧</div><h3>受控 hosts 块</h3><p>字节级幂等替换，保留原有编码与换行；写入前自动备份，支持一键还原，默认不碰第三方工具的记录。</p></article>
+            <article class="feature"><div class="feature-icon">◷</div><h3>定时刷新与托盘</h3><p>默认每 12 小时刷新。Windows 任务计划与 Linux systemd timer 由特权 Helper 安装，无需打开 UI；支持开机自启、关闭到托盘与托盘快捷更新。</p></article>
             <article class="feature"><div class="feature-icon">⛨</div><h3>三层权限隔离</h3><p>WebView 无特权且不具备 shell 能力；只有独立 Helper 能写 hosts，参数白名单、目标路径硬编码。</p></article>
             <article class="feature"><div class="feature-icon">◌</div><h3>零遥测</h3><p>不上传域名、IP、指纹或使用情况。日志与诊断包只保存在本机，随时可以自己导出查看。</p></article>
           </div>
@@ -92,14 +92,14 @@
           <h2 class="section-title">一次更新，做了什么</h2>
           <p class="section-sub">手动更新与定时更新共用同一套核心逻辑，行为一致。</p>
           <ol class="steps">
-            <li><span>01</span><div><h3>获取候选</h3><p>读取镜像源、并行 DoH 查询、补上内置池与系统 DNS 结果；每个域名最多保留 8 个候选。</p></div></li>
+            <li><span>01</span><div><h3>获取候选</h3><p>从 DoH（默认）或镜像源、系统 DNS 与内置兜底池收集候选，去重后每个域名最多保留 12 个。</p></div></li>
             <li><span>02</span><div><h3>实测延迟</h3><p>在用户网络里完成三段探测，2 次尝试取最小值；全量扫描最小间隔 60 秒，单轮预算 45 秒。</p></div></li>
             <li><span>03</span><div><h3>生成块</h3><p>每个域名选择延迟最低的可用 IP，生成带版本与时间标记的 hosts 块，并在写盘前自检。</p></div></li>
-            <li><span>04</span><div><h3>安全写入</h3><p>特权 Helper 备份 → 写临时文件 → fsync → rename → 刷新 DNS；候选全部失败时保留现有记录。</p></div></li>
+            <li><span>04</span><div><h3>安全写入</h3><p>特权 Helper 备份 → 唯一临时文件 → fsync → rename → 校验 → 刷新 DNS，保留 hosts 原有编码；候选全部失败时保留现有记录。</p></div></li>
           </ol>
           <div class="code-card">
-            <div class="code-head"><span>hosts 中的受控块</span><button type="button" class="copy-btn" data-copy="# >>> f2github start · v1 >>>&#10;140.82.114.25  github.com&#10;20.205.243.168 api.github.com&#10;# <<< f2github end <<<">复制</button></div>
-            <pre># &gt;&gt;&gt; f2github start · v1 · 2026-12-05T14:03:11+08:00 &gt;&gt;&gt;
+            <div class="code-head"><span>hosts 中的受控块</span><button type="button" class="copy-btn" data-copy="# >>> f2github start · v1 · 2026-12-10 14:03 >>>&#10;140.82.114.25  github.com&#10;20.205.243.168 api.github.com&#10;# <<< f2github end <<<">复制</button></div>
+            <pre># &gt;&gt;&gt; f2github start · v1 · 2026-12-10 14:03 &gt;&gt;&gt;
 140.82.114.25    github.com
 20.205.243.168   api.github.com
 185.199.108.133  raw.githubusercontent.com
@@ -155,9 +155,9 @@
         <div class="container faq-wrap">
           <h2 class="section-title">常见问题</h2>
           <div class="faq-list">
-            <details open><summary>需要一直开着应用吗？</summary><p>不需要。开启定时更新后，Windows 任务计划或 systemd timer 会直接运行 Helper，不启动界面、不弹授权框。macOS v1.0 使用授权框手动刷新，v1.1 起支持 LaunchDaemon。</p></details>
-            <details><summary>会影响我手动添加的 hosts 记录吗？</summary><p>不会。f2github 只替换自己标记的一段块；“清理第三方 hosts 段”默认关闭，开启前有二次确认。</p></details>
-            <details><summary>探测失败会把现有记录清空吗？</summary><p>不会。候选全部不可用时保留现有块并提示 E1002；网络完全不可达时提示 E1001，同样不清空。</p></details>
+            <details open><summary>需要一直开着应用吗？</summary><p>不需要。开启定时更新后（默认每 12 小时），Windows 任务计划或 systemd timer 会直接运行 Helper，不启动界面、不弹授权框。macOS v1.0 使用授权框手动刷新，v1.1 起支持 LaunchDaemon。应用可开机自启、关闭到托盘，托盘右键也能立即更新。</p></details>
+            <details><summary>会影响我手动添加的 hosts 记录吗？</summary><p>不会。f2github 只替换自己标记的一段块；“清理第三方 hosts 段”默认关闭，开启前有二次确认。非 UTF-8 注释、BOM 与原有换行格式都会保留。</p></details>
+            <details><summary>探测失败会把现有记录清空吗？</summary><p>不会。候选全部不可用时保留现有块并提示 E1002，状态页会列出每条候选的失败原因（如 TCP 超时、TLS/HTTP 失败）；网络完全不可达时提示 E1001，同样不清空。</p></details>
             <details><summary>它会修改系统代理或使用我的流量吗？</summary><p>不会。没有任何端口监听或流量转发；网络请求只用于拉取镜像、DoH 查询和探测，且不读取系统代理设置。</p></details>
             <details><summary>可以自己改域名清单吗？</summary><p>可以，在设置页追加或排除域名。清单以 GitHub 生态为界，追加域名同样必须通过三段探测才会被写入。</p></details>
           </div>
