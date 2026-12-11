@@ -77,7 +77,7 @@
           <h2 class="section-title">小而专注，边界清晰</h2>
           <p class="section-sub">f2github 只解决解析层问题：把 GitHub 生态域名指向本机实测最快、可用的 IP。</p>
           <div class="feature-grid">
-            <article class="feature"><div class="feature-icon">◎</div><h3>DoH 实时解析</h3><p>默认 DoH 多源解析取 IP，可切换 GitHub520 兼容镜像；配合系统 DNS 与 9 个核心域名内置兜底池，单源失败不影响其他来源。</p></article>
+            <article class="feature"><div class="feature-icon">◎</div><h3>DoH 实时解析</h3><p>默认 DoH 多源解析取 IP，可切换 GitHub520 兼容镜像；配合系统 DNS 与 10 个核心域名内置兜底池，单源失败不影响其他来源。</p></article>
             <article class="feature"><div class="feature-icon">⌁</div><h3>三段可用性探测</h3><p>TCP 443 → TLS 证书/SNI → HTTPS 首字节全部通过才计入延迟，两次取最小值；失败缓存 5 分钟，并在状态页显示具体原因。</p></article>
             <article class="feature"><div class="feature-icon">▧</div><h3>受控 hosts 块</h3><p>字节级幂等替换，保留原有编码与换行；写入前自动备份，支持一键还原，默认不碰第三方工具的记录。</p></article>
             <article class="feature"><div class="feature-icon">◷</div><h3>定时刷新与托盘</h3><p>默认每 12 小时刷新。Windows 任务计划与 Linux systemd timer 由特权 Helper 安装，无需打开 UI；支持开机自启、关闭到托盘与托盘快捷更新。</p></article>
